@@ -24,3 +24,4 @@ button.primary{background:var(--g);color:#fff}
 #tabs button.on{background:var(--g);color:#fff}
 .credit{text-align:center;font-size:.75rem;color:var(--gold);opacity:.8;margin:22px 0 0;letter-spacing:.02em}
 .credit a{color:inherit;text-decoration:none}
+.portal{margin:6px 0 0;font-size:.92rem}.portal a{color:var(--g);font-weight:700;text-decoration:none}
