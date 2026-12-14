@@ -391,7 +391,7 @@
       st.lastNotified = today; save();
       if (navigator.serviceWorker) {
         navigator.serviceWorker.ready.then(function (r) {
-          r.showNotification("تزكية القلب — ٤٠ يوم", { body: "درس اليوم في انتظارك", icon: "icons/icon-192.png" });
+          r.showNotification("تزكية القلب — ٤٠ يوم", { body: "درس اليوم في انتظارك", icon: "icons/icon-192.png?v=2" });
         });
       }
     }
@@ -430,25 +430,40 @@
     ctx.strokeRect(48, 48, 984, 984);
     ctx.textAlign = "center"; ctx.direction = "rtl";
     function drawTexts() {
+      /* توزيع عمودي متوازن: لوجو، هوية، عنوان، آية/ذكر، سطر بوابة أسفل الإطار.
+         الظاهر في الصورة مختصر فقط؛ الرابط الكامل يبقى في نص المشاركة لا في الصورة. */
       ctx.fillStyle = "#e3c476";
-      ctx.font = "700 44px 'Noto Naskh Arabic', Tahoma, serif";
-      ctx.fillText("الروحانيات في الإسلام", 540, 330);
+      ctx.font = "700 46px 'Noto Naskh Arabic', Tahoma, serif";
+      ctx.fillText("الروحانيات في الإسلام", 540, 392);
       ctx.fillStyle = "#f7f3ea";
-      ctx.font = "700 64px 'Noto Naskh Arabic', Tahoma, serif";
-      ctx.fillText("تزكية القلب — اليوم " + num(l.day) + " من " + num(TOTAL), 540, 430);
+      ctx.font = "700 66px 'Noto Naskh Arabic', Tahoma, serif";
+      ctx.fillText("تزكية القلب — اليوم " + num(l.day) + " من " + num(TOTAL), 540, 492);
       ctx.font = "700 58px 'Noto Naskh Arabic', Tahoma, serif";
-      var y = 530;
-      wrapLines(ctx, l.title || "", 880).slice(0, 2).forEach(function (line) { ctx.fillText(line, 540, y); y += 78; });
+      var titleLines = wrapLines(ctx, l.title || "", 880).slice(0, 2);
       var quote = v ? "﴿" + v.t + "﴾" + (v.r ? " — " + v.r : "") : (d ? "📿 " + d.t : "");
-      if (quote) {
+      ctx.font = "46px 'Noto Naskh Arabic', Tahoma, serif";
+      var quoteLines = quote ? wrapLines(ctx, quote, 840).slice(0, 4) : [];
+      /* كتلة العنوان والآية تتوسط المساحة بين ٥٤٠ و٨٧٠ مهما كان عدد الأسطر */
+      var blockH = titleLines.length * 80 + (quoteLines.length ? 56 + quoteLines.length * 68 : 0);
+      var y = 540 + Math.max(0, (330 - blockH) / 2) + 58;
+      ctx.fillStyle = "#f7f3ea";
+      ctx.font = "700 58px 'Noto Naskh Arabic', Tahoma, serif";
+      titleLines.forEach(function (line) { ctx.fillText(line, 540, y); y += 80; });
+      if (quoteLines.length) {
+        /* فاصل ذهبي صغير بين العنوان والآية */
+        ctx.strokeStyle = "#c49a3f"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(440, y - 38); ctx.lineTo(640, y - 38); ctx.stroke();
         ctx.fillStyle = "#e9e2cf";
-        ctx.font = "44px 'Noto Naskh Arabic', Tahoma, serif";
-        y += 30;
-        wrapLines(ctx, quote, 860).slice(0, 4).forEach(function (line) { ctx.fillText(line, 540, y); y += 64; });
+        ctx.font = "46px 'Noto Naskh Arabic', Tahoma, serif";
+        y += 28;
+        quoteLines.forEach(function (line) { ctx.fillText(line, 540, y); y += 68; });
       }
+      /* سطر البوابة المختصر أسفل الإطار */
+      ctx.strokeStyle = "rgba(196,154,63,.55)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(180, 918); ctx.lineTo(900, 918); ctx.stroke();
       ctx.fillStyle = "#e3c476";
-      ctx.font = "38px Tahoma, sans-serif";
-      ctx.fillText(APP_URL, 540, 985);
+      ctx.font = "700 42px 'Noto Naskh Arabic', Tahoma, serif";
+      ctx.fillText("بوابة الروحانيات: elrohaneyat.surge.sh", 540, 982);
       finish();
     }
     function finish() {
@@ -464,9 +479,9 @@
       }, "image/png");
     }
     var img = new Image();
-    img.onload = function () { try { ctx.drawImage(img, 440, 90, 200, 200); } catch (e) {} drawTexts(); };
+    img.onload = function () { try { ctx.drawImage(img, 425, 84, 230, 230); } catch (e) {} drawTexts(); };
     img.onerror = drawTexts;
-    img.src = "logo.svg";
+    img.src = "logo.svg?v=2";
   }
 
 
