@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="شعار تزكية القلب — ٤٠ يوم">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a5c44"/>
+      <stop offset="1" stop-color="#0f3d2c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3c476"/>
+      <stop offset="1" stop-color="#c49a3f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- نور خفيف خلف القلب -->
+  <circle cx="256" cy="238" r="150" fill="#f7f3ea" opacity="0.08"/>
+  <circle cx="256" cy="238" r="108" fill="#f7f3ea" opacity="0.07"/>
+  <!-- قوس بوابة -->
+  <path d="M136 420 V252 C136 168 190 108 256 84 C322 108 376 168 376 252 V420"
+        fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+  <!-- ورقة فوق القلب -->
+  <path d="M256 150 C282 118 318 108 344 112 C340 140 322 168 290 178 C274 183 260 172 256 150 Z"
+        fill="#7fb069"/>
+  <path d="M262 168 C286 146 312 130 338 118" fill="none" stroke="#0f3d2c" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+  <!-- قلب -->
+  <path d="M256 356 C196 306 164 272 164 228 C164 194 188 172 216 172 C236 172 250 184 256 198 C262 184 276 172 296 172 C324 172 348 194 348 228 C348 272 316 306 256 356 Z"
+        fill="#f7f3ea"/>
+  <path d="M256 356 C196 306 164 272 164 228 C164 194 188 172 216 172 C236 172 250 184 256 198 Z"
+        fill="#efe6cf"/>
+  <!-- خطوات الطريق: نقاط صاعدة -->
+  <circle cx="176" cy="438" r="9" fill="#c49a3f" opacity="0.55"/>
+  <circle cx="216" cy="430" r="10" fill="#c49a3f" opacity="0.75"/>
+  <circle cx="256" cy="422" r="11" fill="#e3c476"/>
+  <circle cx="296" cy="430" r="10" fill="#c49a3f" opacity="0.75"/>
+  <circle cx="336" cy="438" r="9" fill="#c49a3f" opacity="0.55"/>
+</svg>

@@ -2,64 +2,219 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تزكية القلب — ٤٠ يوم</title>
-<meta name="theme-color" content="#1f4d3f">
+<meta name="description" content="رحلة يومية هادئة لقلبٍ أقرب إلى الله: درس كل يوم من مدونة الروحانيات في الإسلام، مع آية وذكر وسؤال تأملي.">
+<meta name="theme-color" content="#144c39">
 <meta name="author" content="الروحانيات في الإسلام">
 <meta property="og:site_name" content="الروحانيات في الإسلام">
+<meta property="og:title" content="تزكية القلب — ٤٠ يوم">
+<meta property="og:description" content="خطوة صغيرة صادقة كل يوم، لقلبٍ أقرب إلى الله.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>
+/* تطبيق الوضع الليلي وحجم الخط قبل الرسم حتى لا تومض الشاشة */
+(function(){try{var st=JSON.parse(localStorage.getItem("tazkiya.v1")||"{}");
+var mode=st.themeMode||(st.theme==="dark"||st.theme==="light"?st.theme:(typeof st.dark==="boolean"?(st.dark?"dark":"light"):"system"));
+var dark=mode==="dark"||(mode==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+document.documentElement.dataset.theme=dark?"dark":"light";
+var fs=[1,1.12,1.28][Math.min(2,Math.max(0,st.fontScale|0))]||1;
+document.documentElement.style.setProperty("--lesson-scale",fs);}catch(e){}})();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main id="app">
+
+  <!-- شاشة البداية -->
   <section id="s-start" class="screen">
     <div class="hero">
-      <h1>تزكية القلب — ٤٠ يوم</h1>
-      <p>درس قصير كل يوم من مدونة خالد أبوعوف، مع آية وذكر وسؤال.</p>
-      <button class="primary" id="btn-start">ابدأ</button>
+      <img class="logo" src="logo.svg" alt="شعار تزكية القلب" width="168" height="168">
+      <p class="brand">الروحانيات في الإسلام</p>
+      <h1>تزكية القلب<br><span>٤٠ يوم</span></h1>
+      <p class="tagline">رحلة يومية هادئة لقلبٍ أقرب إلى الله<br>خطوة صغيرة صادقة كل يوم</p>
+      <p class="hero-meta" id="start-meta">٤٠ درسًا من مدونة خالد أبوعوف، مع آية وذكر وسؤال تأملي في كل يوم.</p>
+      <p class="streak-line" id="start-streak" hidden></p>
+      <button class="primary big" id="btn-start">ابدأ الرحلة</button>
+      <div class="hero-links">
+        <button class="ghost" id="btn-start-index">📚 فهرس الدروس</button>
+        <button class="ghost" id="btn-start-search">🔍 بحث</button>
+      </div>
       <p class="portal"><a href="https://elrohaneyat.surge.sh">من بوابة الروحانيات في الإسلام ←</a></p>
     </div>
   </section>
 
+  <!-- شاشة اليوم -->
   <section id="s-day" class="screen" hidden>
-    <div class="daynum" id="d-num"></div>
+    <header class="topbar">
+      <img class="logo-sm" src="logo.svg" alt="" width="44" height="44">
+      <div class="topbar-text">
+        <div class="daynum" id="d-num"></div>
+        <div class="daystage" id="d-stage"></div>
+      </div>
+      <button class="icon-btn theme-toggle" type="button" aria-label="تغيير وضع المظهر: نهاري، ليلي، حسب النظام">🌙</button>
+    </header>
+    <div class="progress" aria-hidden="true"><div class="progress-fill" id="d-bar"></div></div>
+    <div class="celebrate" id="celebrate" hidden></div>
+
     <h2 id="d-title"></h2>
-    <article id="d-text" class="card"></article>
-    <div class="card"><h3>آية</h3><p id="d-verse"></p></div>
-    <div class="card"><h3>ذكر</h3><p id="d-dhikr"></p></div>
-    <div class="card"><h3>سؤال</h3><p id="d-q"></p></div>
+    <article id="d-text" class="card lesson"></article>
+
+    <div class="card accent verse" id="card-verse">
+      <h3>🌿 آية تتدبرها</h3>
+      <p id="d-verse"></p>
+    </div>
+
+    <div class="card accent dhikr" id="card-dhikr">
+      <h3>📿 ذكر اليوم</h3>
+      <p id="d-dhikr"></p>
+      <div class="counter" id="dhikr-counter">
+        <button class="counter-btn" id="btn-count" type="button" aria-label="عدّ الذكر">
+          <span class="counter-num" id="count-num">٠</span>
+          <span class="counter-label" id="count-label">اضغط للعدّ</span>
+        </button>
+        <div class="counter-side">
+          <div class="goal-chips" role="group" aria-label="هدف العداد">
+            <button type="button" data-goal="33">٣٣</button>
+            <button type="button" data-goal="100">١٠٠</button>
+            <button type="button" data-goal="0">حر</button>
+          </div>
+          <div class="progress counter-bar"><div class="progress-fill" id="count-bar"></div></div>
+          <button class="mini-btn" id="btn-count-reset" type="button">تصفير العداد</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card accent question" id="card-q">
+      <h3>💭 سؤال لقلبك</h3>
+      <p id="d-q"></p>
+    </div>
+
+    <div class="card quiz" id="card-quiz" hidden>
+      <h3>📝 اختبار الدرس</h3>
+      <p class="quiz-intro" id="quiz-intro"></p>
+      <div id="quiz-body"></div>
+      <p class="quiz-result" id="quiz-result" hidden></p>
+      <div class="quiz-actions">
+        <button class="primary" id="btn-quiz-submit" type="button">سلّم الإجابات</button>
+        <button id="btn-quiz-retry" type="button" hidden>إعادة المحاولة</button>
+        <button id="btn-quiz-next" type="button" hidden>الدرس التالي ←</button>
+        <button id="btn-quiz-close" type="button">إغلاق</button>
+      </div>
+    </div>
+
+    <div class="share-row">
+      <button id="btn-share" type="button">↗ مشاركة الدرس</button>
+      <button id="btn-share-img" type="button">🖼 صورة للمشاركة</button>
+    </div>
+
     <p class="src" id="d-src"></p>
     <div class="actions">
-      <button id="btn-prev">السابق</button>
-      <button class="primary" id="btn-done">تم ✓</button>
-      <button id="btn-next">التالي</button>
+      <button id="btn-prev">→ السابق</button>
+      <button class="primary" id="btn-done">أنهيت الدرس، ابدأ الاختبار</button>
+      <button id="btn-next">التالي ←</button>
     </div>
   </section>
 
-  <section id="s-progress" class="screen" hidden>
-    <h2>التقدم</h2>
-    <p id="p-sum"></p>
-    <div id="p-bar" class="bar"></div>
+  <!-- فهرس الدروس -->
+  <section id="s-index" class="screen" hidden>
+    <header class="topbar">
+      <img class="logo-sm" src="logo.svg" alt="" width="44" height="44">
+      <div class="topbar-text"><div class="daynum">فهرس الدروس الأربعين</div>
+      <div class="daystage" id="index-meta"></div></div>
+      <button class="icon-btn theme-toggle" type="button" aria-label="تغيير وضع المظهر: نهاري، ليلي، حسب النظام">🌙</button>
+    </header>
+    <div id="index-list"></div>
   </section>
 
-  <section id="s-settings" class="screen" hidden>
-    <h2>الإعدادات</h2>
-    <label class="row"><span>تشغيل التذكير اليومي</span><input type="checkbox" id="r-on"></label>
-    <label class="row"><span>وقت التذكير</span><input type="time" id="r-time" value="20:00"></label>
-    <p class="note" id="r-note"></p>
+  <!-- البحث -->
+  <section id="s-search" class="screen" hidden>
+    <header class="topbar">
+      <img class="logo-sm" src="logo.svg" alt="" width="44" height="44">
+      <div class="topbar-text"><div class="daynum">ابحث في الدروس</div>
+      <div class="daystage">في العناوين والنصوص والآيات والأذكار</div></div>
+      <button class="icon-btn theme-toggle" type="button" aria-label="تغيير وضع المظهر: نهاري، ليلي، حسب النظام">🌙</button>
+    </header>
+    <div class="search-box">
+      <input type="search" id="search-input" placeholder="مثال: الصبر، قيام الليل، الغضب…" autocomplete="off">
+    </div>
+    <p class="hint" id="search-meta">اكتب كلمة وسنبحث في الدروس الأربعين كلها.</p>
+    <div id="search-results"></div>
   </section>
-<footer class="credit"><a href="https://www.khaledouf.com">الروحانيات في الإسلام</a></footer>
+
+  <!-- شاشة التقدم -->
+  <section id="s-progress" class="screen" hidden>
+    <header class="topbar">
+      <img class="logo-sm" src="logo.svg" alt="" width="44" height="44">
+      <div class="topbar-text"><div class="daynum">تقدمك في الرحلة</div></div>
+      <button class="icon-btn theme-toggle" type="button" aria-label="تغيير وضع المظهر: نهاري، ليلي، حسب النظام">🌙</button>
+    </header>
+    <div class="card summary">
+      <p class="sum-big" id="p-sum"></p>
+      <div class="progress"><div class="progress-fill" id="p-barfill"></div></div>
+      <p class="sum-note" id="p-note"></p>
+      <div class="streak-stats">
+        <div><strong id="p-streak">٠</strong><span>أيام متتالية</span></div>
+        <div><strong id="p-streak-best">٠</strong><span>أطول سلسلة</span></div>
+      </div>
+      <div class="stage-badges" id="p-badges"></div>
+    </div>
+    <div id="p-bar" class="bar"></div>
+    <p class="hint">الدروس تُفتح بالترتيب: أكمل الدرس واجتز اختباره ليُفتح التالي 🔒</p>
+  </section>
+
+  <!-- الإعدادات -->
+  <section id="s-settings" class="screen" hidden>
+    <header class="topbar">
+      <img class="logo-sm" src="logo.svg" alt="" width="44" height="44">
+      <div class="topbar-text"><div class="daynum">الإعدادات</div></div>
+      <button class="icon-btn theme-toggle" type="button" aria-label="تغيير وضع المظهر: نهاري، ليلي، حسب النظام">🌙</button>
+    </header>
+    <div class="card">
+      <div class="row"><span>المظهر</span>
+        <div class="seg" role="group" aria-label="وضع المظهر">
+          <button type="button" data-theme-mode="light">☀️ نهاري</button>
+          <button type="button" data-theme-mode="dark">🌙 ليلي</button>
+          <button type="button" data-theme-mode="system">🌓 النظام</button>
+        </div>
+      </div>
+      <div class="row"><span>حجم خط الدرس</span>
+        <div class="font-ctl">
+          <button type="button" id="font-down" aria-label="تصغير الخط">أ−</button>
+          <span id="font-label">متوسط</span>
+          <button type="button" id="font-up" aria-label="تكبير الخط">أ+</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <label class="row"><span>تشغيل التذكير اليومي</span><input type="checkbox" id="r-on" class="switch"></label>
+      <label class="row"><span>وقت التذكير</span><input type="time" id="r-time" value="20:00"></label>
+      <p class="note" id="r-note"></p>
+    </div>
+    <div class="card">
+      <div class="row"><span>العودة لشاشة البداية</span><button id="btn-home" class="ghost">البداية</button></div>
+      <div class="row"><span>تصفير التقدم والبدء من جديد</span><button id="btn-reset" class="ghost danger">تصفير</button></div>
+    </div>
+    <p class="portal center"><a href="https://elrohaneyat.surge.sh">بوابة الروحانيات في الإسلام ←</a></p>
+  </section>
+
+  <footer class="credit"><a href="https://www.khaledouf.com">الروحانيات في الإسلام</a> · تزكية القلب — ٤٠ يوم</footer>
 </main>
 
+<div class="toast" id="toast" hidden></div>
+
 <nav id="tabs" hidden>
-  <button data-go="day">اليوم</button>
-  <button data-go="progress">التقدم</button>
-  <button data-go="settings">الإعدادات</button>
+  <button data-go="day"><span class="tab-ico">🌿</span>اليوم</button>
+  <button data-go="index"><span class="tab-ico">📚</span>الفهرس</button>
+  <button data-go="search"><span class="tab-ico">🔍</span>بحث</button>
+  <button data-go="progress"><span class="tab-ico">🗓️</span>التقدم</button>
+  <button data-go="settings"><span class="tab-ico">⚙️</span>الإعدادات</button>
 </nav>
 
 <script src="lessons.js"></script>
+<script src="quiz.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
